@@ -24,6 +24,7 @@ classifiers = [
     "Development Status :: 1 - Planning"
 ]
 dependencies = [
+    "discord-py[voice]>=2.7.1",
     "loguru>=0.7.3",
     "platformdirs>=4.3.8",
     "pydantic>=2.14.4",
