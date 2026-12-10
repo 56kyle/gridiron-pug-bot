@@ -12,7 +12,7 @@ from pydantic import ConfigDict
 FILE_SAFE_DATETIME_FORMAT: str = "%Y-%m-%d_%H-%M-%S"
 
 
-APP_NAME: str = "gridiron_pug_bot"
+APP_NAME: str = "gridiron-pug-bot"
 APP_AUTHOR: str = "56kyle"
 APP_START_TIME: datetime.datetime = datetime.datetime.now(tz=datetime.timezone.utc)
 
