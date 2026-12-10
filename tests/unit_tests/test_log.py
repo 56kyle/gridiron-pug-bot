@@ -1,6 +1,6 @@
 
-from gridiron_pug_bot import log
+from gridiron_pug_bot.log import logger
 
 
 def test_logger() -> None:
-    assert log.logger is not None
+    assert logger is not None
