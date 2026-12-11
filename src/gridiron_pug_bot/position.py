@@ -1,0 +1,54 @@
+"""Module containing logic pertaining to a player's ingame role/position."""
+import enum
+
+
+class Position(enum.Flag):
+    """Enum defining possible positions in a game of GridIron."""
+    LEFT_OFFENSIVE_TACKLE = enum.auto()
+    OFFENSIVE_CENTER = enum.auto()
+    RIGHT_OFFENSIVE_TACKLE = enum.auto()
+    RUNNING_BACK = enum.auto()
+    LEFT_WIDE_RECEIVER = enum.auto()
+    RIGHT_WIDE_RECEIVER = enum.auto()
+    QUARTER_BACK = enum.auto()
+    LEFT_DEFENSIVE_TACKLE = enum.auto()
+    NOSE_TACKLE = enum.auto()
+    RIGHT_DEFENSIVE_TACKLE = enum.auto()
+    LEFT_CORNER = enum.auto()
+    RIGHT_CORNER = enum.auto()
+    STRONG_SIDE_SAFETY = enum.auto()
+    FREE_SAFETY = enum.auto()
+
+
+LEFT_OFFENSIVE_TACKLE: Position = Position.LEFT_OFFENSIVE_TACKLE
+OFFENSIVE_CENTER: Position = Position.OFFENSIVE_CENTER
+RIGHT_OFFENSIVE_TACKLE: Position = Position.RIGHT_OFFENSIVE_TACKLE
+RUNNING_BACK: Position = Position.RUNNING_BACK
+LEFT_WIDE_RECEIVER: Position = Position.LEFT_WIDE_RECEIVER
+RIGHT_WIDE_RECEIVER: Position = Position.RIGHT_WIDE_RECEIVER
+QUARTER_BACK: Position = Position.QUARTER_BACK
+LEFT_DEFENSIVE_TACKLE: Position = Position.LEFT_DEFENSIVE_TACKLE
+NOSE_TACKLE: Position = Position.NOSE_TACKLE
+RIGHT_DEFENSIVE_TACKLE: Position = Position.RIGHT_DEFENSIVE_TACKLE
+LEFT_CORNER: Position = Position.LEFT_CORNER
+RIGHT_CORNER: Position = Position.RIGHT_CORNER
+STRONG_SIDE_SAFETY: Position = Position.STRONG_SIDE_SAFETY
+FREE_SAFETY: Position = Position.FREE_SAFETY
+
+
+OFFENSIVE_TACKLE: Position = LEFT_OFFENSIVE_TACKLE | RIGHT_OFFENSIVE_TACKLE
+OFFENSIVE_LINE: Position = OFFENSIVE_TACKLE | OFFENSIVE_CENTER
+
+DEFENSIVE_TACKLE: Position = LEFT_DEFENSIVE_TACKLE | RIGHT_DEFENSIVE_TACKLE
+DEFENSIVE_LINE: Position = DEFENSIVE_TACKLE | NOSE_TACKLE
+
+LINE: Position = OFFENSIVE_LINE | DEFENSIVE_LINE
+
+WIDE_RECEIVER: Position = LEFT_WIDE_RECEIVER | RIGHT_WIDE_RECEIVER
+OFFENSIVE_CATCHER: Position = WIDE_RECEIVER | RUNNING_BACK
+
+CORNER: Position = LEFT_CORNER | RIGHT_CORNER
+SAFETY: Position = STRONG_SIDE_SAFETY | FREE_SAFETY
+COVERAGE: Position = CORNER | SAFETY
+
+CATCHER: Position = OFFENSIVE_CATCHER | COVERAGE
